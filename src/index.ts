@@ -12,6 +12,11 @@ app.use(express.json());
 // Mount the analytics routes under the /analytics prefix
 app.use("/analytics", analyticsRoutes);
 
+// Health check — a simple endpoint to confirm the app is alive
+app.get("/health", (req: Request, res: Response) => {
+  res.status(200).json({ status: "OK", message: "Application is healthy" });
+});
+
 // 404 handler — for any request that matched no route above
 app.use((req: Request, res: Response) => {
   res.status(404).json({ message: "Not Found" });
